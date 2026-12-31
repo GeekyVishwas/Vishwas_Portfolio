@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { X, Download, FileText, Check, AlertCircle } from 'lucide-react';
 import { ContactButton } from './ActionButtons';
+import { trackAnalyticsEvent } from '../../hooks/useVisitorAnalytics';
 
 const RESUME_PATH = `${import.meta.env.BASE_URL}resume_updated.pdf`;
 
@@ -9,6 +10,9 @@ export function ResumeModal({ isOpen, onClose }) {
   const [dlState, setDlState] = useState('idle');
 
   useEffect(() => {
+    if (isOpen) {
+      trackAnalyticsEvent('Resume PDF Opened', 'resume_updated.pdf');
+    }
     const handleKey = (e) => {
       if (e.key === 'Escape') onClose();
     };
@@ -38,6 +42,7 @@ export function ResumeModal({ isOpen, onClose }) {
       a.remove();
       URL.revokeObjectURL(url);
       setDlState('success');
+      trackAnalyticsEvent('Resume PDF Downloaded', 'Vishwas_Gupta_Resume.pdf');
       setTimeout(() => setDlState('idle'), 2500);
     } catch {
       setDlState('error');

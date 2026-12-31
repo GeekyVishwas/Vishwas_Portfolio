@@ -3,7 +3,7 @@
 // powered by Vishwas Gupta's real content (synced with public/resume_updated.pdf)
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ArrowUp, ArrowDown, Check, AlertCircle } from 'lucide-react';
-import { useVisitorAnalytics } from './hooks/useVisitorAnalytics';
+import { useVisitorAnalytics, trackAnalyticsEvent } from './hooks/useVisitorAnalytics';
 import { ResumeModal } from './components/ui/ResumeModal';
 import { SkillsShowcase } from './components/sections/SkillsShowcase';
 import { AmbientBackground } from './components/ui/AmbientBackground';
@@ -512,6 +512,7 @@ ${esc(form.message)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="live-project-btn"
+                        onClick={() => trackAnalyticsEvent('Project Link Clicked', project.name)}
                       >
                         {project.buttonLabel}
                         <ArrowUpRight size={16} />
@@ -709,6 +710,7 @@ ${esc(form.message)}
                         href={item.href}
                         target={item.href.startsWith('http') ? '_blank' : undefined}
                         rel="noopener noreferrer"
+                        onClick={() => trackAnalyticsEvent(`Contact Link: ${item.label}`, item.value)}
                         style={{ color: '#D7E2EA', fontWeight: 500, fontSize: '1.05rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                       >
                         {item.value}
