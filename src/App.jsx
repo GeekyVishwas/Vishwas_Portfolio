@@ -94,8 +94,8 @@ function App() {
       if (!tc) return;
       const rect = tc.getBoundingClientRect();
       const viewH = window.innerHeight;
-      const start = viewH * 0.96;
-      const end = viewH * 0.45;
+      const start = viewH * 0.98;
+      const end = viewH * 0.62;
       const totalHeight = rect.height + (start - end);
       const scrolled = start - rect.top;
       const progress = Math.max(0, Math.min(1, scrolled / Math.max(1, totalHeight)));
