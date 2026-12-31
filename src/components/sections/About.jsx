@@ -1,135 +1,245 @@
 // components/sections/About.jsx
-import { ScrollReveal } from '../ui/ScrollReveal';
-import { SectionHeader } from '../ui/SectionHeader';
-import { timeline, resumeData } from '../../data/resume';
-import { Award, MapPin, Briefcase, GraduationCap } from 'lucide-react';
+// Pinned on desktop for 1 screen of scrolling while chapters crossfade cleanly using
+// CSS Grid stacking (all chapters share col-1/row-1 so height NEVER clips!).
+// On mobile (< 1024px) and under prefers-reduced-motion, renders cleanly stacked with zero clipping.
+import { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { resumeData, timeline } from '../../data/resume';
 
-export function About() {
+function chapterStyle(activeIdx, index) {
+  const active = activeIdx === index;
+  return {
+    opacity: active ? 1 : 0,
+    transform: active
+      ? 'translate3d(0, 0, 0)'
+      : activeIdx < index
+        ? 'translate3d(0, 20px, 0)'
+        : 'translate3d(0, -20px, 0)',
+    pointerEvents: active ? 'auto' : 'none',
+    transition: 'opacity 320ms var(--ease-ui), transform 320ms var(--ease-ui)',
+  };
+}
+
+export function About({ activeChapter = 0 }) {
+  const [pinEnabled, setPinEnabled] = useState(false);
+
+  useEffect(() => {
+    const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mqDesktop = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setPinEnabled(!mqMotion.matches && mqDesktop.matches);
+    sync();
+    mqMotion.addEventListener('change', sync);
+    mqDesktop.addEventListener('change', sync);
+    return () => {
+      mqMotion.removeEventListener('change', sync);
+      mqDesktop.removeEventListener('change', sync);
+    };
+  }, []);
+
+  const chapters = [
+    {
+      id: 'overview',
+      label: '01 · Overview',
+      title: 'Enterprise Data & Applied AI',
+      content: (
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div className="md:col-span-7 space-y-4">
+            <p className="type-body" style={{ color: 'var(--color-text)' }}>
+              {resumeData.summary}
+            </p>
+            <div className="flex flex-wrap gap-6 pt-2">
+              <span className="type-small">{resumeData.contact.location}</span>
+              <span className="type-small">{resumeData.contact.permanentLocation}</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-6 pt-2">
+              <a
+                href={resumeData.contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-plain"
+                style={{ fontSize: 'var(--text-small)' }}
+              >
+                GitHub <ArrowUpRight size={14} className="ui-arrow" />
+              </a>
+              <a
+                href={resumeData.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-plain"
+                style={{ fontSize: 'var(--text-small)' }}
+              >
+                LinkedIn <ArrowUpRight size={14} className="ui-arrow" />
+              </a>
+              <a
+                href={`mailto:${resumeData.contact.email}`}
+                className="link-plain"
+                style={{ fontSize: 'var(--text-small)' }}
+              >
+                Email <ArrowUpRight size={14} className="ui-arrow" />
+              </a>
+            </div>
+          </div>
+
+          <div className="md:col-span-5 grid grid-cols-2 gap-4">
+            {resumeData.impactStats.map((stat) => (
+              <div key={stat.label} className="surface-card p-6">
+                <div
+                  className="font-bold tracking-tight mb-1"
+                  style={{ fontSize: 'var(--text-h2)', color: 'var(--color-text)', lineHeight: 1.05 }}
+                >
+                  {stat.value}
+                </div>
+                <div className="type-small">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 'recognition',
+      label: '02 · Recognition',
+      title: 'Verified Credentials & Awards',
+      content: (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="space-y-4">
+            <h3 className="type-label">Awards</h3>
+            {resumeData.achievements.map((item) => (
+              <div key={item.title} className="surface-card p-6">
+                <div className="type-h3 mb-1">{item.title}</div>
+                <div className="type-label mb-2" style={{ color: 'var(--color-accent)' }}>
+                  {item.org}
+                </div>
+                <p className="type-small" style={{ margin: 0 }}>
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-4">
+            <h3 className="type-label">Certifications</h3>
+            {resumeData.certifications.map((cert) => (
+              <a
+                key={cert.code}
+                href={cert.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="surface-card p-6 block"
+                aria-label={`View ${cert.name} certification`}
+              >
+                <div className="flex items-start justify-between gap-4 mb-1">
+                  <div className="type-h3">{cert.name}</div>
+                  <ArrowUpRight size={16} className="ui-arrow flex-shrink-0" style={{ color: 'var(--color-text-muted)' }} />
+                </div>
+                <div className="type-label mb-2" style={{ color: 'var(--color-accent)' }}>
+                  {cert.issuer} · {cert.code} · {cert.status}
+                </div>
+                <p className="type-small" style={{ margin: 0 }}>
+                  {cert.detail}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 'journey',
+      label: '03 · Journey',
+      title: '2020 – 2026 Timeline',
+      content: (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+          {timeline.map((item, i) => (
+            <div
+              key={`${item.year}-${i}`}
+              className="flex gap-4 pb-4"
+              style={{ borderBottom: '1px solid var(--color-line)' }}
+            >
+              <span
+                className="type-label flex-shrink-0 pt-1"
+                style={{ color: 'var(--color-accent)', minWidth: '48px' }}
+              >
+                {item.year}
+              </span>
+              <div>
+                <div className="font-semibold text-sm mb-1" style={{ color: 'var(--color-text)' }}>
+                  {item.title}
+                </div>
+                <div className="type-small mb-1">{item.org}</div>
+                <p className="type-small" style={{ margin: 0 }}>
+                  {item.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+  ];
+
+  // Mobile or reduced motion: cleanly stacked with zero clipping or sticky trap
+  if (!pinEnabled) {
+    return (
+      <section id="about" className="section-block section-rule">
+        <div className="site-grid gap-y-12">
+          {chapters.map((chapter) => (
+            <div key={chapter.id} className="col-span-full space-y-6">
+              <div>
+                <span className="type-label" style={{ color: 'var(--color-accent)' }}>
+                  {chapter.label}
+                </span>
+                <h2 className="type-h2 mt-2">{chapter.title}</h2>
+              </div>
+              {chapter.content}
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section id="about" className="section-padding relative overflow-hidden">
-      {/* Glow */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary-500/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
-
-      <div className="container-max">
-        <SectionHeader
-          tag="Who I Am"
-          title="About Me"
-          subtitle="A data engineer who turns complex data challenges into elegant, scalable solutions."
-        />
-
-        {/* Top grid: bio + highlights */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
-          {/* Bio */}
-          <ScrollReveal direction="left">
-            <div className="space-y-6">
-              <h3 className="text-2xl font-heading font-bold text-white">
-                Hi, I'm <span className="gradient-text">Vishwas Gupta</span> 👋
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                I'm an <strong className="text-white">Associate Consultant — Data Engineer & AI Developer</strong> at BDO India Service Pvt. Ltd., where I build end-to-end data pipelines, AI-powered automation, and cloud analytics solutions that drive real business impact.
-              </p>
-              <p className="text-gray-400 leading-relaxed">
-                With expertise across <strong className="text-primary-400">Microsoft Fabric, Azure, Python, PySpark, and SQL</strong>, I've delivered production-grade systems from Medallion Architecture pipelines to Copilot Studio AI agents and YOLO-based computer vision.
-              </p>
-              <p className="text-gray-400 leading-relaxed">
-                I'm also currently pursuing an <strong className="text-cyan-400">MBA in Analytics & Data Science</strong> at Manipal University Jaipur — combining academic rigor with hands-on industry experience.
-              </p>
-
-              {/* Info pills */}
-              <div className="flex flex-wrap gap-3 pt-2">
-                {[
-                  { icon: MapPin, text: 'Vadodara, Gujarat (Current)' },
-                  { icon: MapPin, text: 'Gorakhpur, UP (Permanent)' },
-                  { icon: Briefcase, text: 'BDO India — April 2024' },
-                  { icon: GraduationCap, text: 'MBA — Manipal University' },
-                ].map(({ icon: Icon, text }) => (
-                  <div key={text} className="flex items-center gap-2 px-3 py-2 rounded-lg glass text-sm text-gray-300">
-                    <Icon size={14} className="text-primary-400" />
-                    {text}
-                  </div>
+    <section id="about" className="section-rule relative">
+      <div id="about-pin" className="relative" style={{ minHeight: '200vh' }}>
+        <div className="sticky top-0 min-h-screen flex items-center py-24">
+          <div className="site-grid w-full gap-y-8">
+            <div
+              className="col-span-full flex items-center justify-between gap-4 pb-4"
+              style={{ borderBottom: '1px solid var(--color-line)' }}
+            >
+              <div className="flex gap-8">
+                {chapters.map((c, idx) => (
+                  <span
+                    key={c.id}
+                    className="type-label transition-colors duration-150"
+                    style={{
+                      color: idx === activeChapter ? 'var(--color-accent)' : 'var(--color-text-muted)',
+                    }}
+                  >
+                    {c.label}
+                  </span>
                 ))}
               </div>
+              <span className="type-label">
+                0{activeChapter + 1} / 0{chapters.length}
+              </span>
             </div>
-          </ScrollReveal>
 
-          {/* Achievement cards */}
-          <ScrollReveal direction="right">
-            <div className="space-y-4">
-              {/* SPOT Award card */}
-              <div className="p-5 rounded-2xl glass border border-yellow-500/20 hover-lift">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center text-xl flex-shrink-0 shadow-lg shadow-yellow-500/30">
-                    ⭐
-                  </div>
-                  <div>
-                    <h4 className="font-heading font-bold text-white mb-1">SPOT Award — 2 Consecutive Quarters</h4>
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      Recognized for outstanding performance, proactive project ownership, and consistent delivery of high-impact solutions at BDO India.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Certification cards */}
-              {resumeData.certifications.map((cert) => (
-                <a
-                  key={cert.code}
-                  href={cert.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block p-5 rounded-2xl glass border border-primary-500/20 hover-lift group"
-                  aria-label={`View ${cert.name} certification`}
+            {/* Grid-stacked chapters: automatically sizes to the tallest chapter so nothing clips */}
+            <div className="col-span-full grid">
+              {chapters.map((chapter, idx) => (
+                <div
+                  key={chapter.id}
+                  className="col-start-1 row-start-1 space-y-6"
+                  style={chapterStyle(activeChapter, idx)}
+                  aria-hidden={idx !== activeChapter}
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-cyan-400 flex items-center justify-center text-xl flex-shrink-0 shadow-lg shadow-primary-500/30">
-                      {cert.badge}
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <h4 className="font-heading font-bold text-white text-sm group-hover:text-primary-400 transition-colors">{cert.name}</h4>
-                        <span className="px-2 py-0.5 rounded-full bg-green-500/20 text-green-400 text-xs font-medium">Active</span>
-                      </div>
-                      <p className="text-gray-500 text-xs">{cert.issuer} · {cert.code}</p>
-                      <p className="text-gray-400 text-xs mt-1">{cert.detail}</p>
-                    </div>
-                  </div>
-                </a>
+                  <h2 className="type-h2">{chapter.title}</h2>
+                  {chapter.content}
+                </div>
               ))}
             </div>
-          </ScrollReveal>
-        </div>
-
-        {/* Journey timeline */}
-        <ScrollReveal>
-          <h3 className="text-2xl font-heading font-bold text-white text-center mb-10">
-            My <span className="gradient-text">Journey</span>
-          </h3>
-        </ScrollReveal>
-
-        <div className="relative max-w-3xl mx-auto">
-          {/* Timeline line */}
-          <div className="absolute left-5 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-500 via-cyan-400 to-primary-500 opacity-30 hidden sm:block" aria-hidden="true" />
-
-          <div className="space-y-8">
-            {timeline.map((item, i) => (
-              <ScrollReveal key={i} delay={i * 0.08} className="relative timeline-item">
-                <div className="flex gap-4 sm:gap-6">
-                  {/* Icon */}
-                  <div className={`flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center text-lg shadow-lg z-10`}>
-                    {item.icon}
-                  </div>
-                  {/* Content */}
-                  <div className="flex-1 pb-2">
-                    <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <span className="text-xs font-mono text-primary-400 font-semibold bg-primary-500/10 px-2 py-0.5 rounded">{item.year}</span>
-                      <h4 className="font-heading font-bold text-white text-base">{item.title}</h4>
-                    </div>
-                    <p className="text-xs text-gray-500 mb-2">{item.org}</p>
-                    <p className="text-gray-400 text-sm leading-relaxed">{item.description}</p>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
           </div>
         </div>
       </div>

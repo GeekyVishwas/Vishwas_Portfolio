@@ -1,190 +1,176 @@
-// components/sections/Resume.jsx
-import { motion } from 'framer-motion';
-import { ScrollReveal } from '../ui/ScrollReveal';
+// components/sections/Resume.jsx — Synced with public/resume_updated.pdf
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { resumeData } from '../../data/resume';
-import { Download, ExternalLink, Award, GraduationCap, Briefcase, Mail, Phone, MapPin } from 'lucide-react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 export function Resume({ onOpenResume }) {
   const { name, title, contact, summary, experience, education, certifications, achievements, skills } = resumeData;
 
   return (
-    <section id="resume" className="section-padding relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-500/3 to-transparent pointer-events-none" aria-hidden="true" />
-
-      <div className="container-max">
+    <section id="resume" className="section-block section-rule">
+      <div className="site-grid gap-y-8">
         <SectionHeader
-          tag="My Resume"
-          title="Curriculum Vitae"
-          subtitle="A snapshot of my professional journey, skills, and achievements."
+          tag="Curriculum Vitae"
+          title="Resume"
+          subtitle="Updated snapshot of experience, education, skills, certifications, and recognitions."
         />
 
-        {/* Download CTA */}
-        <ScrollReveal className="flex justify-center mb-12">
+        <div className="col-span-full flex flex-wrap items-center gap-6">
           <button
+            type="button"
             onClick={onOpenResume}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-500 to-cyan-400 text-white font-semibold hover:opacity-90 hover:scale-105 transition-all duration-200 shadow-xl shadow-primary-500/30"
-            aria-label="View and download resume"
+            className="btn-primary"
+            aria-label="View and download updated resume"
           >
-            <Download size={16} />
-            View &amp; Download Resume
+            <span>View &amp; Download Resume</span>
+            <ArrowRight size={16} className="ui-arrow" />
           </button>
-        </ScrollReveal>
+          <a
+            href={`${import.meta.env.BASE_URL}resume_updated.pdf`}
+            download="Vishwas_Gupta_Resume.pdf"
+            className="link-plain"
+          >
+            <span>Direct PDF</span>
+            <ArrowUpRight size={14} className="ui-arrow" />
+          </a>
+        </div>
 
-        {/* Resume card */}
-        <ScrollReveal>
-          <div className="max-w-4xl mx-auto rounded-2xl glass border border-white/10 overflow-hidden">
-            {/* Header */}
-            <div className="p-8 bg-gradient-to-br from-primary-500/20 to-cyan-400/10 border-b border-white/5">
-              <h2 className="text-3xl font-heading font-black text-white mb-1">{name}</h2>
-              <p className="text-primary-400 font-medium mb-4">{title}</p>
-              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-400">
-                <a href={`tel:${contact.phone}`} className="flex items-center gap-1.5 hover:text-primary-400 transition-colors">
-                  <Phone size={13} /> {contact.phone}
-                </a>
-                <a href={`mailto:${contact.email}`} className="flex items-center gap-1.5 hover:text-primary-400 transition-colors">
-                  <Mail size={13} /> {contact.email}
-                </a>
-                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-primary-400 transition-colors">
-                  <FaLinkedin size={13} /> LinkedIn
-                </a>
-                <a href={contact.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-primary-400 transition-colors">
-                  <FaGithub size={13} /> GitHub
-                </a>
-                <span className="flex items-center gap-1.5">
-                  <MapPin size={13} /> {contact.location}
-                </span>
-              </div>
+        {/* Clean full-width document card aligned to 12 cols */}
+        <div className="col-span-full surface-card p-6 md:p-12 space-y-12">
+          {/* Header */}
+          <div className="pb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-4" style={{ borderBottom: '1px solid var(--color-line)' }}>
+            <div>
+              <h3 className="type-h2">{name}</h3>
+              <p className="type-body mt-2" style={{ color: 'var(--color-accent)', margin: '8px 0 0' }}>
+                {title}
+              </p>
             </div>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 type-small">
+              <a href={`tel:${contact.phone}`} className="link-plain" style={{ fontSize: 'var(--text-small)' }}>
+                {contact.phone}
+              </a>
+              <a href={`mailto:${contact.email}`} className="link-plain" style={{ fontSize: 'var(--text-small)' }}>
+                {contact.email}
+              </a>
+              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="link-plain" style={{ fontSize: 'var(--text-small)' }}>
+                LinkedIn <ArrowUpRight size={13} className="ui-arrow" />
+              </a>
+              <a href={contact.github} target="_blank" rel="noopener noreferrer" className="link-plain" style={{ fontSize: 'var(--text-small)' }}>
+                GitHub <ArrowUpRight size={13} className="ui-arrow" />
+              </a>
+            </div>
+          </div>
 
-            <div className="p-8 space-y-8">
-              {/* Summary */}
-              <div>
-                <h3 className="text-sm font-semibold text-primary-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <div className="w-4 h-px bg-primary-500" />
-                  Professional Summary
-                </h3>
-                <p className="text-gray-300 text-sm leading-relaxed">{summary}</p>
-              </div>
+          {/* Summary */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div className="md:col-span-3 type-label">Summary</div>
+            <p className="md:col-span-9 type-body" style={{ color: 'var(--color-text)', margin: 0 }}>
+              {summary}
+            </p>
+          </div>
 
-              {/* Key Highlights */}
-              <div>
-                <h3 className="text-sm font-semibold text-primary-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                  <div className="w-4 h-px bg-primary-500" />
-                  Key Highlights
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  {[
-                    { icon: '⭐', label: '2× SPOT Award', sub: 'Consecutive quarters', color: 'from-yellow-500/20 to-orange-500/10 border-yellow-500/20' },
-                    { icon: '☁️', label: 'Azure AI-102', sub: 'Microsoft Certified', color: 'from-blue-500/20 to-cyan-500/10 border-blue-500/20' },
-                    { icon: '🤖', label: 'IBM AI Dev', sub: 'Specialization Cert', color: 'from-primary-500/20 to-violet-500/10 border-primary-500/20' },
-                  ].map(item => (
-                    <div key={item.label} className={`p-4 rounded-xl bg-gradient-to-br ${item.color} border text-center`}>
-                      <div className="text-2xl mb-2">{item.icon}</div>
-                      <div className="font-semibold text-white text-sm">{item.label}</div>
-                      <div className="text-gray-400 text-xs mt-1">{item.sub}</div>
+          {/* Experience */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pt-6" style={{ borderTop: '1px solid var(--color-line)' }}>
+            <div className="md:col-span-3 type-label">Experience</div>
+            <div className="md:col-span-9 space-y-6">
+              {experience.map((exp, i) => (
+                <div key={i}>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-4">
+                    <div>
+                      <h4 className="type-h3">{exp.company}</h4>
+                      <p className="type-small" style={{ color: 'var(--color-accent)', margin: 0 }}>
+                        {exp.role}
+                      </p>
                     </div>
-                  ))}
+                    <span className="type-small flex-shrink-0">{exp.period}</span>
+                  </div>
+                  <ul className="space-y-3">
+                    {exp.highlights.map((h, j) => (
+                      <li key={j} className="type-small" style={{ color: 'var(--color-text)', maxWidth: '65ch' }}>
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
+              ))}
+            </div>
+          </div>
 
-              {/* Technical Skills */}
-              <div>
-                <h3 className="text-sm font-semibold text-primary-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                  <div className="w-4 h-px bg-primary-500" />
-                  Technical Skills
-                </h3>
-                <div className="space-y-3">
-                  {Object.entries(skills).map(([cat, val]) => (
-                    <div key={cat} className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
-                      <span className="text-gray-400 font-medium">{cat}:</span>
-                      <span className="sm:col-span-2 text-gray-300">{val}</span>
-                    </div>
-                  ))}
+          {/* Education */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pt-6" style={{ borderTop: '1px solid var(--color-line)' }}>
+            <div className="md:col-span-3 type-label">Education</div>
+            <div className="md:col-span-9 space-y-4">
+              {education.map((edu, i) => (
+                <div key={i} className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                  <div>
+                    <h4 className="type-h3">{edu.degree}</h4>
+                    <p className="type-small" style={{ color: 'var(--color-text)', margin: 0 }}>
+                      {edu.specialization}
+                    </p>
+                    <p className="type-small" style={{ margin: 0 }}>
+                      {edu.institution}
+                    </p>
+                  </div>
+                  <span className="type-small flex-shrink-0">{edu.period}</span>
                 </div>
-              </div>
+              ))}
+            </div>
+          </div>
 
-              {/* Experience */}
-              <div>
-                <h3 className="text-sm font-semibold text-primary-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                  <div className="w-4 h-px bg-primary-500" />
-                  Work Experience
-                </h3>
-                {experience.map((exp, i) => (
-                  <div key={i}>
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
-                      <div>
-                        <h4 className="font-heading font-bold text-white">{exp.company}</h4>
-                        <p className="text-primary-400 text-sm">{exp.role}</p>
-                      </div>
-                      <div className="text-right text-gray-500 text-sm flex-shrink-0">
-                        <div>{exp.period}</div>
-                        <div>{exp.location}</div>
-                      </div>
-                    </div>
-                    <ul className="space-y-1.5">
-                      {exp.highlights.map((h, j) => (
-                        <li key={j} className="flex gap-2 text-sm text-gray-400">
-                          <span className="text-primary-500 mt-1 flex-shrink-0">▸</span>
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
+          {/* Technical Skills */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pt-6" style={{ borderTop: '1px solid var(--color-line)' }}>
+            <div className="md:col-span-3 type-label">Technical Skills</div>
+            <div className="md:col-span-9 space-y-3">
+              {Object.entries(skills).map(([cat, val]) => (
+                <div key={cat} className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <span className="sm:col-span-4 type-small font-medium" style={{ color: 'var(--color-text)' }}>
+                    {cat}
+                  </span>
+                  <span className="sm:col-span-8 type-small">{val}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Certifications & Achievements */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pt-6" style={{ borderTop: '1px solid var(--color-line)' }}>
+            <div className="md:col-span-3 type-label">Credentials</div>
+            <div className="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="space-y-4">
+                <h4 className="type-label">Certifications</h4>
+                {certifications.map((cert) => (
+                  <a
+                    key={cert.code}
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block link-plain items-start flex-col gap-1"
+                  >
+                    <span className="font-semibold text-sm inline-flex items-center gap-1" style={{ color: 'var(--color-text)' }}>
+                      {cert.name} <ArrowUpRight size={13} className="ui-arrow" />
+                    </span>
+                    <span className="type-small">
+                      {cert.issuer} · {cert.code}
+                    </span>
+                  </a>
+                ))}
+              </div>
+              <div className="space-y-4">
+                <h4 className="type-label">Recognition</h4>
+                {achievements.map((a) => (
+                  <div key={a.title}>
+                    <p className="font-semibold text-sm" style={{ color: 'var(--color-text)', margin: 0 }}>
+                      {a.title}
+                    </p>
+                    <p className="type-small" style={{ margin: '2px 0 0' }}>
+                      {a.org}
+                    </p>
                   </div>
                 ))}
               </div>
-
-              {/* Education */}
-              <div>
-                <h3 className="text-sm font-semibold text-primary-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                  <div className="w-4 h-px bg-primary-500" />
-                  Education
-                </h3>
-                <div className="space-y-4">
-                  {education.map((edu, i) => (
-                    <div key={i} className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
-                      <div>
-                        <h4 className="font-semibold text-white text-sm">{edu.degree}</h4>
-                        <p className="text-gray-400 text-sm">{edu.specialization}</p>
-                        <p className="text-gray-500 text-xs">{edu.institution}</p>
-                      </div>
-                      <span className="text-gray-500 text-sm flex-shrink-0">{edu.period}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Certifications */}
-              <div>
-                <h3 className="text-sm font-semibold text-primary-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                  <div className="w-4 h-px bg-primary-500" />
-                  Certifications
-                </h3>
-                <div className="space-y-3">
-                  {certifications.map((cert, i) => (
-                    <a
-                      key={i}
-                      href={cert.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-start gap-3 p-3 rounded-xl hover:bg-primary-500/5 transition-colors group"
-                      aria-label={`View ${cert.name}`}
-                    >
-                      <span className="text-xl">{cert.badge}</span>
-                      <div>
-                        <p className="font-semibold text-white text-sm group-hover:text-primary-400 transition-colors">{cert.name}</p>
-                        <p className="text-gray-500 text-xs">{cert.issuer} · {cert.code}</p>
-                      </div>
-                      <ExternalLink size={12} className="ml-auto text-gray-600 group-hover:text-primary-400 mt-1 transition-colors" />
-                    </a>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
-        </ScrollReveal>
+        </div>
       </div>
     </section>
   );

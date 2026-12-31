@@ -1,66 +1,35 @@
-// components/sections/Experience.jsx
-import { motion } from 'framer-motion';
-import { ScrollReveal } from '../ui/ScrollReveal';
+// components/sections/Experience.jsx — Synced with public/resume_updated.pdf
 import { SectionHeader } from '../ui/SectionHeader';
 import { resumeData } from '../../data/resume';
-import { CheckCircle2, Calendar, MapPin } from 'lucide-react';
 
-const workItems = [
+const pillars = [
   {
-    icon: '🔍',
-    title: 'Fraud Detection — Data Analytics',
-    tech: ['Python', 'SQL', 'SSMS', 'Pandas', 'Anomaly Detection'],
-    desc: 'Built a fraud transaction detection model performing EDA, feature engineering, and anomaly detection to identify suspicious financial patterns. Delivered actionable insights enabling business stakeholders to take preventive action.',
-    color: 'from-red-500 to-orange-500',
+    index: '01',
+    title: 'Global Microsoft Fabric Optimization & FinOps',
+    metric: '96–97% Storage · 75% Compute',
+    desc: 'Optimized Fabric infrastructure across 9 global regions, 150+ firms, and ~20 capacities. Right-sized F32/F16 workloads to F8/F4 and resolved Delta VACUUM gaps, reclaiming ~58 TB of OneLake storage (40 TB to 1.2 TB; 20 TB to 0.8 TB).',
+    tech: ['Microsoft Fabric', 'OneLake', 'FinOps', 'Delta VACUUM', 'Spark'],
   },
   {
-    icon: '🏗️',
-    title: 'Enterprise Data Pipeline — MS Fabric (Medallion Architecture)',
-    tech: ['MS Fabric', 'PySpark', 'Azure SQL DB', 'Terraform', 'Octopus Deploy'],
-    desc: 'Engineered a full end-to-end data pipeline ingesting from Azure SQL DB, transforming through Bronze, Silver, and Gold Lakehouses via PySpark Notebooks. Automated infra provisioning with Terraform and Octopus Deploy.',
-    color: 'from-blue-500 to-cyan-500',
+    index: '02',
+    title: 'Enterprise Data Archival & Governed Data Access',
+    metric: '320M+ Records',
+    desc: 'Engineered a Dataverse archival platform using Fabric, OneLake, Azure Databricks, PySpark, and Delta Lake. Enabled incremental ingestion, reconciliation, and governed access via Unity Catalog, Databricks SQL APIs, Power Automate, Power Apps, and service-principal auth.',
+    tech: ['Dataverse', 'Azure Databricks', 'PySpark', 'Delta Lake', 'Unity Catalog'],
   },
   {
-    icon: '🔄',
-    title: 'API-Driven Data Ingestion — MS Fabric',
-    tech: ['REST APIs', 'Python', 'Power Automate', 'MS Fabric'],
-    desc: 'Developed automated data ingestion workflows consuming REST APIs with custom pagination logic. Implemented failure alerting via Power Automate and structured exception handling.',
-    color: 'from-teal-500 to-green-500',
+    index: '03',
+    title: 'Enterprise Data Engineering & Medallion Architecture',
+    metric: 'SBX → PRD (5 Envs)',
+    desc: 'Built scalable ETL/ELT pipelines integrating Azure SQL and REST APIs with Bronze, Silver, and Gold Lakehouses via Fabric Pipelines and PySpark Notebooks. Implemented pagination, data validation, failure alerts, Terraform, Octopus Deploy, and CI/CD.',
+    tech: ['Azure SQL', 'REST APIs', 'Medallion', 'Terraform', 'Octopus Deploy'],
   },
   {
-    icon: '🤖',
-    title: 'AI Conversational Agent — Copilot Studio',
-    tech: ['Copilot Studio', 'Power Automate', 'Canvas App', 'Model-Driven App'],
-    desc: 'Architected and deployed a production-grade end-to-end AI agent covering appointment creation, order booking, invoice search/download, task creation, and case management across Power Apps interfaces.',
-    color: 'from-violet-500 to-purple-500',
-  },
-  {
-    icon: '👁️',
-    title: 'Computer Vision — Wall Detection & Measurement',
-    tech: ['YOLO', 'Python', 'FastAPI', 'OpenCV'],
-    desc: 'Developed an object detection solution using YOLO to classify company-owned walls from images. Implemented spatial measurement logic for height/width computation, exposed via FastAPI endpoint.',
-    color: 'from-green-500 to-teal-500',
-  },
-  {
-    icon: '🎙️',
-    title: 'Cross-Platform Audio Recorder Application',
-    tech: ['Python', 'Audio Processing', 'Localization'],
-    desc: 'Built a meeting audio recorder app capturing both-participant audio with pause/resume functionality, delivered in 4 languages for broad organizational accessibility.',
-    color: 'from-pink-500 to-rose-500',
-  },
-  {
-    icon: '💬',
-    title: 'Conversational Data Agent — MS Fabric',
-    tech: ['Microsoft Fabric', 'SQL', 'NLP', 'Data Agent'],
-    desc: 'Developed an intelligent Data Agent enabling natural language querying of Lakehouse tables. Trained using curated SQL query sets to surface business insights for non-technical stakeholders.',
-    color: 'from-primary-500 to-cyan-400',
-  },
-  {
-    icon: '📱',
-    title: 'React Native Mobile App — Support',
-    tech: ['React Native', 'JavaScript', 'Mobile Development'],
-    desc: 'Collaborated on a React Native mobile application, delivering functional support, debugging, and integration assistance to the core development team.',
-    color: 'from-cyan-500 to-sky-500',
+    index: '04',
+    title: 'Enterprise AI Solutions & Business Automation',
+    metric: '6+ Business Workflows',
+    desc: 'Designed and deployed a Microsoft Copilot Studio agent supporting appointments, orders, invoice retrieval, tasks, and case management — integrated into Canvas and Model-Driven Power Apps via Power Automate and Prompt Actions.',
+    tech: ['Copilot Studio', 'Power Apps', 'Power Automate', 'Prompt Actions'],
   },
 ];
 
@@ -68,76 +37,56 @@ export function Experience() {
   const exp = resumeData.experience[0];
 
   return (
-    <section id="experience" className="section-padding relative overflow-hidden">
-      {/* Glow */}
-      <div className="absolute top-1/2 right-0 w-96 h-96 bg-primary-500/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2" aria-hidden="true" />
-
-      <div className="container-max">
+    <section id="experience" className="section-block section-rule">
+      <div className="site-grid gap-y-8">
         <SectionHeader
           tag="Work History"
           title="Experience"
-          subtitle="Real-world enterprise impact across data engineering, AI, and cloud analytics."
+          subtitle="Real-world enterprise impact across data platforms, FinOps, cloud governance, and applied AI."
         />
 
-        {/* Company card */}
-        <ScrollReveal className="mb-12">
-          <div className="p-6 rounded-2xl glass border border-primary-500/20 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            {/* Company logo placeholder */}
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-500 to-cyan-400 flex items-center justify-center text-3xl font-heading font-black text-white shadow-lg shadow-primary-500/30 flex-shrink-0">
-              B
-            </div>
-            <div className="flex-1">
-              <h3 className="text-xl font-heading font-bold text-white">{exp.company}</h3>
-              <p className="text-primary-400 font-medium">{exp.role}</p>
-              <div className="flex flex-wrap gap-4 mt-2">
-                <span className="flex items-center gap-1.5 text-gray-400 text-sm">
-                  <Calendar size={13} className="text-primary-500" />
-                  {exp.period}
-                </span>
-                <span className="flex items-center gap-1.5 text-gray-400 text-sm">
-                  <MapPin size={13} className="text-primary-500" />
-                  {exp.location}
-                </span>
-              </div>
-            </div>
-            <div className="flex flex-col gap-2">
-              <span className="px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-semibold border border-green-500/20">
-                🟢 Current
+        {/* Role header row */}
+        <div className="col-span-full surface-card p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h3 className="type-h3">{exp.company}</h3>
+            <p className="font-medium text-sm mt-1" style={{ color: 'var(--color-accent)', margin: '4px 0 0' }}>
+              {exp.role}
+            </p>
+          </div>
+          <div className="flex flex-col md:items-end gap-1">
+            <span className="type-small" style={{ color: 'var(--color-text)' }}>
+              {exp.period}
+            </span>
+            <span className="type-small">{exp.location}</span>
+          </div>
+        </div>
+
+        {/* 4 core engineering pillars (6 + 6 on desktop, full width on tablet/mobile) */}
+        {pillars.map((item) => (
+          <div key={item.index} className="col-span-full lg:col-span-6 surface-card p-6 flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="type-label" style={{ color: 'var(--color-accent)' }}>
+                {item.index}
               </span>
-              <span className="px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-400 text-xs font-semibold border border-yellow-500/20 text-center">
-                ⭐ 2× SPOT Award
-              </span>
+              <span className="type-label">{item.metric}</span>
+            </div>
+            <h3 className="type-h3">{item.title}</h3>
+            <p className="type-small" style={{ margin: 0 }}>
+              {item.desc}
+            </p>
+            <div className="flex flex-wrap gap-2 mt-auto pt-2">
+              {item.tech.map((t) => (
+                <span
+                  key={t}
+                  className="px-2 py-1 rounded text-xs font-medium"
+                  style={{ border: '1px solid var(--color-line)', color: 'var(--color-text-muted)' }}
+                >
+                  {t}
+                </span>
+              ))}
             </div>
           </div>
-        </ScrollReveal>
-
-        {/* Work items grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {workItems.map((item, i) => (
-            <ScrollReveal key={i} delay={i * 0.06}>
-              <div className="p-5 rounded-2xl glass border border-white/5 hover-lift group h-full">
-                <div className="flex gap-4">
-                  <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center text-xl flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                    {item.icon}
-                  </div>
-                  <div>
-                    <h4 className="font-heading font-bold text-white text-sm leading-snug mb-2">
-                      {item.title}
-                    </h4>
-                    <p className="text-gray-400 text-xs leading-relaxed mb-3">{item.desc}</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {item.tech.map((t) => (
-                        <span key={t} className="px-2 py-0.5 rounded text-xs font-medium bg-primary-500/10 text-primary-400 border border-primary-500/20">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
+        ))}
       </div>
     </section>
   );

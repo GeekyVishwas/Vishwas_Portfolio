@@ -41,9 +41,8 @@ export function useVisitorAnalytics() {
       const botToken = import.meta.env.VITE_ANALYTICS_BOT_TOKEN;
       const chatId = import.meta.env.VITE_ANALYTICS_CHAT_ID;
 
-      // If credentials aren't set, silently abort
-      if (!botToken || !chatId || botToken.includes('your_analytics_bot_token_here')) {
-        console.warn('Analytics bot not configured. Skipping visitor tracking.');
+      // If credentials aren't set or running locally in dev, silently abort
+      if (import.meta.env.DEV || !botToken || !chatId || botToken.includes('your_analytics_bot_token_here')) {
         return;
       }
 
@@ -56,8 +55,8 @@ export function useVisitorAnalytics() {
           if (geoRes.ok) {
             geoData = await geoRes.json();
           }
-        } catch (e) {
-          console.warn('Could not fetch geolocation:', e);
+        } catch {
+          // Silently ignore geolocation blocks or rate limits
         }
 
         // 3. Gather local device info
@@ -98,9 +97,8 @@ export function useVisitorAnalytics() {
           }),
         });
 
-      } catch (error) {
-        // Fail silently so we don't break the user's experience
-        console.error('Visitor analytics failed to send:', error);
+      } catch {
+        // Fail silently so visitor experience is never interrupted
       }
     };
 
