@@ -204,26 +204,31 @@ function App() {
       return;
     }
 
+    const esc = (s) =>
+      String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
     const text = `
 <b>New Contact Form Submission</b>
 
-<b>Name:</b> ${form.name}
-<b>Email:</b> ${form.email}
-<b>Phone:</b> ${form.phone || 'N/A'}
-<b>Subject:</b> ${form.subject || 'N/A'}
+<b>Name:</b> ${esc(form.name)}
+<b>Email:</b> ${esc(form.email)}
+<b>Phone:</b> ${esc(form.phone) || 'N/A'}
+<b>Subject:</b> ${esc(form.subject) || 'N/A'}
 
 <b>Message:</b>
-${form.message}
+${esc(form.message)}
     `;
 
     try {
       const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ chat_id: chatId, text, parse_mode: 'HTML' }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML' }),
       });
-      if (!response.ok && response.type !== 'opaque') throw new Error('Failed');
+      if (!response.ok) throw new Error('Telegram API rejected request');
       setStatus('success');
       setForm({ name: '', email: '', subject: '', phone: '', message: '' });
       setTimeout(() => setStatus('idle'), 4000);

@@ -82,18 +82,17 @@ export function useVisitorAnalytics() {
 🕒 <b>Time (IST):</b> ${currentTime}
         `;
 
-        // 5. Send to Telegram
+        // 5. Send to Telegram (native CORS JSON request)
         await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
           method: 'POST',
-          mode: 'no-cors',
           headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
+            'Content-Type': 'application/json',
           },
-          body: new URLSearchParams({
+          body: JSON.stringify({
             chat_id: chatId,
             text: message,
             parse_mode: 'HTML',
-            disable_web_page_preview: 'true',
+            disable_web_page_preview: true,
           }),
         });
 
