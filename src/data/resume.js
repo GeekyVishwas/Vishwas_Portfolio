@@ -1,42 +1,38 @@
-// data/resume.js — Full resume content from LaTeX
+// data/resume.js — Synced with public/resume_updated.pdf
 
 export const resumeData = {
   name: 'Vishwas Gupta',
-  title: 'Associate Consultant — Data Engineer & AI Developer',
+  title: 'Associate Consultant — Data Engineering & AI Development',
   contact: {
     phone: '+91-7860745246',
     email: 'vishwasgupta666@gmail.com',
     linkedin: 'https://linkedin.com/in/vishwasgupta07',
     github: 'https://github.com/GeekyVishwas',
     portfolio: 'https://geekyvishwas.github.io/Vishwas_Portfolio/',
-    location: 'Vadodara, Gujarat (Current) | Gorakhpur, UP (Permanent)',
+    location: 'Vadodara, Gujarat, India',
+    permanentLocation: 'Gorakhpur, Uttar Pradesh, India',
   },
   summary:
-    'Results-driven Associate Consultant — Data Engineer & AI Developer with 2+ years of experience at BDO India Service Pvt. Ltd. delivering end-to-end data pipelines, AI-powered automation, and cloud analytics solutions. Expert in Microsoft Fabric, Azure, Python, PySpark, and SQL, with hands-on production experience implementing Medallion Architecture, building Copilot Studio AI Agents, and deploying YOLO-based computer vision systems. Recognized with back-to-back SPOT Awards for exceptional delivery. Pursuing MBA in Analytics & Data Science alongside active professional practice.',
+    'Data Engineer & Applied AI Developer with 2.5+ years of consulting experience at BDO India, specializing in enterprise data platforms, cloud cost optimization, and AI-powered automation. Experienced in Microsoft Fabric, Azure Databricks, Azure, Python, PySpark, and SQL. Optimized global infrastructure supporting 150+ firms across 9 regions, achieving up to 97% storage reduction and 75% lower provisioned compute capacity on fourfold SKU downgrades. Completed an MBA in Analytics & Data Science.',
+
+  impactStats: [
+    { value: '2.5+', label: 'Years Experience' },
+    { value: '96–97%', label: 'Storage Reclaimed (~58 TB)' },
+    { value: '75%', label: 'Compute Capacity Saved' },
+    { value: '150+', label: 'Global Firms (9 Regions)' },
+  ],
 
   experience: [
     {
       company: 'BDO India Service Pvt. Ltd.',
       location: 'Vadodara, Gujarat, India',
-      role: 'Associate Consultant — Data Engineering & AI Development',
-      period: 'April 2025 – Present',
+      role: 'Associate Consultant – Data Engineering & AI Development',
+      period: 'April 2024 – Present',
       highlights: [
-        'Architected production AI Conversational Agent in Copilot Studio integrated into Power Apps',
-        'Built YOLO-based wall detection system with FastAPI REST endpoint for downstream integration',
-        'Created a multi-language audio recorder app with pause/resume for 4 languages',
-        'Developed MS Fabric Data Agent enabling natural language querying of Lakehouse tables',
-      ],
-    },
-    {
-      company: 'BDO India Service Pvt. Ltd.',
-      location: 'Vadodara, Gujarat, India',
-      role: 'Software Engineer Trainee',
-      period: 'April 2024 – April 2025',
-      highlights: [
-        'Built a fraud transaction detection model using Python and SQL (SSMS) identifying suspicious financial patterns',
-        'Engineered end-to-end Medallion Architecture pipeline (Bronze/Silver/Gold) on Microsoft Fabric using PySpark',
-        'Automated infrastructure provisioning with Terraform and Octopus Deploy for CI/CD workflows',
-        'Developed API-driven data ingestion with custom pagination logic and Power Automate alerting',
+        'Global Microsoft Fabric Optimization & FinOps: Optimized Fabric infrastructure across 9 global regions, 150+ firms, and approximately 20 capacities. Right-sized F32/F16 workloads to F8/F4, achieving 75% reduction in provisioned compute capacity on fourfold SKU downgrades. Resolved Delta VACUUM maintenance gaps, reclaiming ~58 TB of OneLake storage (40 TB to 1.2 TB; 20 TB to 0.8 TB), delivering 96–97% storage reduction.',
+        'Enterprise Data Archival & Governed Data Access: Engineered a Dataverse archival platform using Fabric, OneLake, Azure Databricks, PySpark, and Delta Lake, including a source table with 320M+ records. Implemented incremental processing, audit ingestion, and reconciliation with secure retrieval via Unity Catalog, Databricks SQL APIs, Power Automate, Power Apps, and service-principal authentication.',
+        'Enterprise Data Engineering & Medallion Architecture: Built scalable ETL/ELT pipelines integrating Azure SQL and REST APIs with Bronze, Silver, and Gold Lakehouses through Fabric Pipelines and PySpark Notebooks. Implemented pagination, data validation, failure alerts, and automated infrastructure provisioning using Terraform, Octopus Deploy, and CI/CD pipelines.',
+        'Enterprise AI Solutions & Business Automation: Designed and deployed a Microsoft Copilot Studio agent supporting 6+ business workflows, including appointments, orders, invoice retrieval, tasks, and case management. Integrated conversational business operations into Canvas and Model-Driven Power Apps through Power Automate and Prompt Actions.',
       ],
     },
   ],
@@ -44,9 +40,9 @@ export const resumeData = {
   education: [
     {
       degree: 'Master of Business Administration (MBA)',
-      specialization: 'Analytics & Data Science',
+      specialization: 'Analytics & Data Science | CGPA: 8.65 / 10',
       institution: 'Manipal University Jaipur, Rajasthan',
-      period: '2024 – Present',
+      period: '2024 – 2026',
     },
     {
       degree: 'Bachelor of Technology (B.Tech)',
@@ -61,114 +57,101 @@ export const resumeData = {
       name: 'Microsoft Certified: Azure AI Engineer Associate',
       issuer: 'Microsoft',
       code: 'AI-102',
-      detail: 'Azure Cognitive Services, Azure OpenAI, Bot Service, ML Ops',
+      detail: 'Azure AI Services, Azure OpenAI, AI Solution Development',
       url: 'https://learn.microsoft.com/en-us/users/vishwasgupta-2965/credentials/5b0bf3db8810f946',
-      badge: '🏆',
       status: 'Active',
     },
     {
       name: 'IBM AI Developer Specialization Certificate',
       issuer: 'IBM / Coursera',
       code: 'IBM AI',
-      detail: 'Generative AI, Python for AI, Machine Learning, Deep Learning, FastAPI',
+      detail: 'Generative AI, Python, Machine Learning, Deep Learning, AI Applications',
       url: 'https://www.coursera.org/account/accomplishments/specialization/2M9F5QT2604S',
-      badge: '📜',
       status: 'Active',
     },
   ],
 
   achievements: [
     {
-      title: 'SPOT Award — 2 Consecutive Quarters',
+      title: 'Global IT Above & Beyond Recognition — July 2026',
+      org: 'BDO Global IT',
+      description:
+        'Featured in the global IT recognition initiative for professional contributions and commitment to successful project delivery.',
+    },
+    {
+      title: 'SPOT Awards — 2 Consecutive Quarters',
       org: 'BDO India Service Pvt. Ltd.',
       description:
-        'Recognized for outstanding performance, proactive project ownership, and consistent delivery of high-impact solutions across two back-to-back performance quarters.',
-      icon: '⭐',
+        'Recognized for exceptional performance, proactive project ownership, technical contributions, and consistent delivery of high-impact enterprise solutions.',
     },
   ],
 
   skills: {
-    'Languages & Querying': 'Python, PySpark, SQL (T-SQL / SSMS)',
-    'Data Engineering & Cloud': 'Microsoft Fabric, Azure SQL Database, Azure Data Lake, Lakehouse (Bronze/Silver/Gold), Medallion Architecture',
-    'Infrastructure & DevOps': 'Terraform, Octopus Deploy, CI/CD Pipelines, REST APIs, Pagination Logic',
-    'AI / ML / Computer Vision': 'YOLO, Machine Learning, Fraud Detection, Conversational Data Agents, FastAPI',
-    'Power Platform & Low-Code': 'Microsoft Copilot Studio, Power Automate, Power Apps (Canvas App & Model-Driven App)',
-    'Frameworks & Libraries': 'Pandas, NumPy, OpenCV, Scikit-learn, FastAPI, React Native (support)',
-    'Tools & Platforms': 'Git, Postman, SSMS, Jupyter Notebooks, VS Code, Microsoft Azure Portal',
+    'Programming & Query Languages': 'Python, PySpark, SQL, T-SQL, Apache Spark, JSON',
+    'Cloud & Data Platforms':
+      'Microsoft Fabric, Microsoft Azure, Azure Databricks, Azure SQL Database, Azure Data Lake Storage Gen2 (ADLS), OneLake, Delta Lake, Unity Catalog, Microsoft Dataverse',
+    'Data Engineering & Architecture':
+      'ETL/ELT, Medallion Architecture (Bronze/Silver/Gold), Lakehouse, Fabric Pipelines, Spark Notebooks, Incremental Ingestion, Delta MERGE, Watermarking, Data Modeling, Data Quality, Schema Evolution, Data Reconciliation, Metadata-Driven ETL, Dead-Letter Queue (DLQ)',
+    'Cloud Optimization & Platform Engineering':
+      'FinOps, Fabric Capacity Management, Spark Optimization, Performance Tuning, Workload Scheduling, Delta VACUUM, Resource Monitoring, Fabric Activator',
+    'Generative AI & Machine Learning':
+      'Azure AI Foundry, Azure OpenAI, AI Agents, Microsoft Copilot Studio, Fabric Data Agent, Generative AI, RAG, Vector Embeddings, Model Context Protocol (MCP), Prompt Engineering, Machine Learning, Anomaly Detection, Computer Vision, YOLO',
+    'Enterprise Integration & Power Platform':
+      'REST APIs, FastAPI, Databricks SQL Statement Execution API, Power Automate, Power Apps (Canvas and Model-Driven Apps), Microsoft Dataverse, API Integration',
+    'DevOps, Infrastructure & Security':
+      'Terraform, Octopus Deploy, Azure DevOps, Git, CI/CD Pipelines, Unit Testing, System Testing, Microsoft Entra ID, Service Principals, OAuth 2.0',
+    'Frameworks & Developer Tools':
+      'Pandas, NumPy, Scikit-learn, OpenCV, Watchdog, SSMS, Postman, VS Code, Jupyter Notebooks, Azure Portal',
   },
 };
 
 export const timeline = [
   {
-    year: '2020',
-    title: 'Started B.Tech in IT',
-    org: 'Buddha Institute of Technology (AKTU)',
-    description: 'Began my journey in Information Technology, building strong foundations in programming and computer science.',
-    icon: '🎓',
-    color: 'from-blue-500 to-cyan-500',
+    year: '2026',
+    title: 'Global IT Above & Beyond Recognition',
+    org: 'BDO Global IT — July 2026',
+    description:
+      'Featured in the global IT recognition initiative for technical impact and commitment to enterprise delivery.',
   },
   {
-    year: '2022',
-    title: 'AI & Computer Vision Projects',
-    org: 'Personal Development',
-    description: 'Explored computer vision with OpenCV, built face recognition, gesture control, and object tracking projects.',
-    icon: '👁️',
-    color: 'from-primary-500 to-violet-500',
-  },
-  {
-    year: '2024',
-    title: 'Graduated B.Tech',
-    org: 'Buddha Institute of Technology',
-    description: 'Graduated with SGPA 7.94/10 in Information Technology, ready to take on real-world challenges.',
-    icon: '🏅',
-    color: 'from-green-500 to-teal-500',
-  },
-  {
-    year: '2024',
-    title: 'Joined BDO India as Software Engineer Trainee',
-    org: 'BDO India Service Pvt. Ltd.',
-    description: 'Began professional career building foundational knowledge in data pipelines and enterprise analytics.',
-    icon: '💻',
-    color: 'from-orange-500 to-amber-500',
+    year: '2026',
+    title: 'Completed MBA — Analytics & Data Science',
+    org: 'Manipal University Jaipur',
+    description:
+      'Completed MBA with CGPA 8.65 / 10 alongside full-time consulting in data engineering and AI.',
   },
   {
     year: '2025',
-    title: 'Promoted to Associate Consultant',
+    title: 'Global Fabric FinOps & 320M+ Archival Platform',
     org: 'BDO India Service Pvt. Ltd.',
-    description: 'Elevated to Associate Consultant, taking ownership of complex data engineering and AI projects.',
-    icon: '🚀',
-    color: 'from-pink-500 to-rose-500',
-  },
-  {
-    year: '2024',
-    title: 'Azure AI Engineer Certified',
-    org: 'Microsoft (AI-102)',
-    description: 'Earned Microsoft Certified: Azure AI Engineer Associate certification, validating expertise in Azure AI services.',
-    icon: '☁️',
-    color: 'from-blue-400 to-primary-500',
+    description:
+      'Reclaimed ~58 TB OneLake storage (96–97% reduction), lowered compute capacity by 75%, and built Dataverse–Databricks archival.',
   },
   {
     year: '2025',
     title: 'IBM AI Developer Specialization',
     org: 'IBM / Coursera',
-    description: 'Completed IBM AI Developer Specialization covering Generative AI, Deep Learning, and FastAPI deployment.',
-    icon: '🤖',
-    color: 'from-primary-500 to-cyan-400',
+    description:
+      'Completed specialization covering Generative AI, Python, Machine Learning, Deep Learning, and AI Applications.',
   },
   {
     year: '2024',
-    title: '2x SPOT Award Winner',
+    title: 'Azure AI Engineer Certified (AI-102)',
+    org: 'Microsoft',
+    description:
+      'Earned Microsoft Certified: Azure AI Engineer Associate credential covering Azure AI Services and Azure OpenAI.',
+  },
+  {
+    year: '2024',
+    title: 'Joined BDO India & 2× SPOT Awards',
     org: 'BDO India Service Pvt. Ltd.',
-    description: 'Recognized with consecutive SPOT Awards for exceptional delivery and high-impact solutions.',
-    icon: '⭐',
-    color: 'from-yellow-500 to-orange-500',
+    description:
+      'Started April 2024; recognized across two consecutive quarters for proactive ownership and enterprise delivery.',
   },
   {
     year: '2024',
-    title: 'Enrolled in MBA — Analytics & Data Science',
-    org: 'Manipal University Jaipur',
-    description: 'Pursuing MBA specializing in Analytics & Data Science alongside active professional practice.',
-    icon: '📚',
-    color: 'from-violet-500 to-purple-500',
+    title: 'Graduated B.Tech in Information Technology',
+    org: 'Buddha Institute of Technology (AKTU), Gorakhpur',
+    description: 'Graduated with SGPA 7.94 / 10.',
   },
 ];

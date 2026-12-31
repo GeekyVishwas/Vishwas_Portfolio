@@ -1,111 +1,127 @@
-// components/ui/ResumeModal.jsx
-import { useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, FileText } from 'lucide-react';
+// components/ui/ResumeModal.jsx — Dark #0C0C0C modal serving public/resume_updated.pdf
+import { useEffect, useState } from 'react';
+import { X, Download, FileText, Check, AlertCircle } from 'lucide-react';
+import { ContactButton } from './ActionButtons';
 
-const RESUME_PATH = '/Vishwas_Portfolio/resume.pdf';
+const RESUME_PATH = `${import.meta.env.BASE_URL}resume_updated.pdf`;
 
 export function ResumeModal({ isOpen, onClose }) {
-  // Close on Escape key
+  const [dlState, setDlState] = useState('idle');
+
   useEffect(() => {
-    const handleKey = (e) => { if (e.key === 'Escape') onClose(); };
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
     if (isOpen) document.addEventListener('keydown', handleKey);
     return () => document.removeEventListener('keydown', handleKey);
   }, [isOpen, onClose]);
 
-  // Prevent body scroll when modal is open
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [isOpen]);
 
+  const handleDownload = async () => {
+    setDlState('loading');
+    try {
+      const res = await fetch(RESUME_PATH);
+      if (!res.ok) throw new Error('Failed');
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Vishwas_Gupta_Resume.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setDlState('success');
+      setTimeout(() => setDlState('idle'), 2500);
+    } catch {
+      setDlState('error');
+      setTimeout(() => setDlState('idle'), 3000);
+    }
+  };
+
+  if (!isOpen) return null;
+
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          {/* Backdrop */}
-          <motion.div
-            key="backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={onClose}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm"
-            aria-hidden="true"
-          />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+      <div
+        onClick={onClose}
+        className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        aria-hidden="true"
+      />
 
-          {/* Modal */}
-          <motion.div
-            key="modal"
-            initial={{ opacity: 0, scale: 0.92, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 20 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-4 sm:inset-8 z-50 flex flex-col rounded-2xl overflow-hidden"
-            style={{
-              background: 'linear-gradient(135deg, rgba(15,15,25,0.98) 0%, rgba(20,20,35,0.98) 100%)',
-              border: '1px solid rgba(108,99,255,0.25)',
-              boxShadow: '0 25px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(108,99,255,0.1)',
-            }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Resume Viewer"
-          >
-            {/* Header bar */}
-            <div
-              className="flex-shrink-0 flex items-center justify-between px-5 py-4"
-              style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', background: 'rgba(108,99,255,0.08)' }}
+      <div
+        className="relative z-10 w-full max-w-5xl h-[88vh] flex flex-col rounded-[28px] overflow-hidden bg-[#0C0C0C] border-2 border-[#D7E2EA]"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Resume Viewer"
+      >
+        <div className="flex-shrink-0 flex items-center justify-between px-5 sm:px-8 py-4 border-b border-[#D7E2EA]/20">
+          <div className="flex items-center gap-3">
+            <FileText size={18} className="text-[#BBCCD7]" />
+            <div>
+              <p className="text-[#D7E2EA] font-medium uppercase tracking-wider text-sm">
+                Vishwas Gupta — Resume
+              </p>
+              <p className="text-[#646973] text-xs uppercase tracking-wider">
+                Updated PDF
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <ContactButton
+              onClick={handleDownload}
+              disabled={dlState === 'loading'}
+              className="!px-5 !py-2 !text-xs"
+              ariaLabel="Download resume PDF"
             >
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg, rgba(108,99,255,0.3), rgba(34,211,238,0.15))' }}>
-                  <FileText size={16} className="text-primary-400" />
-                </div>
-                <div>
-                  <p className="text-white font-semibold text-sm">Vishwas Gupta — Resume</p>
-                  <p className="text-gray-500 text-xs">Data Engineer & AI Developer</p>
-                </div>
-              </div>
+              {dlState === 'loading' && (
+                <>
+                  <span className="pill-spinner" /> Downloading
+                </>
+              )}
+              {dlState === 'success' && (
+                <>
+                  <Check size={14} /> Downloaded
+                </>
+              )}
+              {dlState === 'error' && (
+                <>
+                  <AlertCircle size={14} /> Failed
+                </>
+              )}
+              {dlState === 'idle' && (
+                <>
+                  <Download size={14} /> Download
+                </>
+              )}
+            </ContactButton>
 
-              <div className="flex items-center gap-2">
-                {/* Download button */}
-                <a
-                  href={RESUME_PATH}
-                  download="Vishwas_Gupta_Resume.pdf"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 hover:scale-105 active:scale-95"
-                  style={{
-                    background: 'linear-gradient(135deg, #6c63ff, #22d3ee)',
-                    boxShadow: '0 4px 15px rgba(108,99,255,0.35)',
-                  }}
-                  aria-label="Download resume as PDF"
-                >
-                  <Download size={14} />
-                  Download PDF
-                </a>
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-10 h-10 rounded-full border border-[#D7E2EA]/40 flex items-center justify-center text-[#D7E2EA] hover:bg-[#D7E2EA]/10 transition-colors"
+              aria-label="Close resume viewer"
+            >
+              <X size={18} />
+            </button>
+          </div>
+        </div>
 
-                {/* Close button */}
-                <button
-                  onClick={onClose}
-                  className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all duration-200"
-                  aria-label="Close resume viewer"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-            </div>
-
-            {/* PDF Viewer */}
-            <div className="flex-1 overflow-hidden bg-gray-950/50">
-              <iframe
-                src={`${RESUME_PATH}#toolbar=0&navpanes=0&scrollbar=1`}
-                title="Vishwas Gupta Resume"
-                className="w-full h-full border-0"
-                style={{ minHeight: 0 }}
-              />
-            </div>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+        <div className="flex-1 overflow-hidden bg-[#141416]">
+          <iframe
+            src={`${RESUME_PATH}#toolbar=0&navpanes=0&scrollbar=1`}
+            title="Vishwas Gupta Updated Resume"
+            className="w-full h-full border-0"
+          />
+        </div>
+      </div>
+    </div>
   );
 }

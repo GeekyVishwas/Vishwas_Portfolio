@@ -1,60 +1,104 @@
-// data/projects.js — All project data for Vishwas's portfolio
+// data/projects.js — Synced with public/resume_updated.pdf + existing open-source projects
 
 export const professionalProjects = [
   {
-    id: 'fraud-detection',
-    title: 'Fraud Transaction Detection System',
+    id: 'fabric-finops',
+    title: 'Global Microsoft Fabric Optimization & FinOps',
+    metric: '58 TB',
+    metricLabel: 'OneLake Reclaimed',
     description:
-      'Built a fraud detection analytics pipeline using Python and SQL (SSMS). Performed EDA, feature engineering, and anomaly detection to identify suspicious financial patterns, enabling business stakeholders to act on flagged transactions in real time.',
-    tech: ['Python', 'SQL', 'SSMS', 'Pandas', 'Anomaly Detection'],
-    category: 'AI & ML',
+      'Optimized Fabric infrastructure across 9 global regions, 150+ firms, and ~20 capacities. Right-sized F32/F16 workloads to F8/F4 (75% lower provisioned compute on fourfold SKU downgrades) and resolved Delta VACUUM gaps, reclaiming ~58 TB (96–97% storage reduction).',
+    tech: ['Microsoft Fabric', 'FinOps', 'OneLake', 'Delta VACUUM', 'Spark Optimization'],
+    category: 'Data Engineering',
     type: 'professional',
-    icon: '🔍',
-    color: 'from-red-500 to-orange-500',
+  },
+  {
+    id: 'crm-archival',
+    title: 'Enterprise CRM Archival & Databricks Integration',
+    metric: '320M+',
+    metricLabel: 'Records Governed',
+    description:
+      'Designed a Dataverse archival platform migrating from Synapse Link (ADLS Gen2) to Link to Microsoft Fabric. Built near-real-time OneLake sync, watermark-based incremental loads, Delta MERGE, reconciliation, and governed Unity Catalog access including a 320M+ record table.',
+    tech: ['Microsoft Dataverse', 'Azure Databricks', 'PySpark', 'Delta Lake', 'Unity Catalog', 'SQL'],
+    category: 'Data Engineering',
+    type: 'professional',
   },
   {
     id: 'medallion-pipeline',
-    title: 'Enterprise Data Pipeline — Medallion Architecture',
+    title: 'Enterprise Data Engineering Platform – Medallion Architecture',
+    metric: '5 Envs',
+    metricLabel: 'SBX to PRD CI/CD',
     description:
-      'Engineered a full end-to-end data pipeline ingesting from Azure SQL DB, transforming data through Bronze, Silver, and Gold Lakehouses via PySpark Notebooks and Fabric Pipelines. Automated infra provisioning using Terraform and Octopus Deploy.',
-    tech: ['MS Fabric', 'PySpark', 'Azure SQL DB', 'Terraform', 'Octopus Deploy', 'Python'],
+      'Engineered a metadata-driven data platform integrating Azure SQL Database with Bronze, Silver, and Gold Lakehouses via Fabric Pipelines and modular PySpark Notebooks. Added watermarking, structured logging, DLQ, Delta retention/VACUUM, and Terraform/Octopus Deploy across SBX, DEV, TST, ACC, and PRD.',
+    tech: ['Microsoft Fabric', 'Azure SQL Database', 'PySpark', 'Delta Lake', 'Terraform', 'Octopus Deploy'],
     category: 'Data Engineering',
     type: 'professional',
-    icon: '🏗️',
-    color: 'from-blue-500 to-cyan-500',
+  },
+  {
+    id: 'rag-mcp',
+    title: 'Privacy-Preserving RAG Agent with MCP Server Integration',
+    metric: '100%',
+    metricLabel: 'Local PDF Privacy',
+    description:
+      'Architected a hybrid RAG solution integrating Microsoft Copilot Studio with a custom Python MCP server. Kept original PDFs locally while publishing vector embeddings to an Azure container with event-driven Python Watchdog sync for additions, updates, and deletions.',
+    tech: ['Copilot Studio', 'Python', 'MCP', 'Azure', 'Vector Embeddings', 'Watchdog', 'RAG'],
+    category: 'AI & ML',
+    type: 'professional',
+  },
+  {
+    id: 'migration-validator',
+    title: 'Enterprise Website Migration Validation Platform',
+    metric: '4,342',
+    metricLabel: 'URLs Validated',
+    description:
+      'Developed a content-first migration validation platform comparing source and target sites independently of HTML structure. Handles large inventories including a 4,342-URL sitemap, detecting missing/repeated content, images, navigation, and widgets with HTML and CSV/Excel reports.',
+    tech: ['Python', 'Browser Automation', 'Concurrent Processing', 'DOM Analysis', 'CSV/Excel'],
+    category: 'Data Engineering',
+    type: 'professional',
+  },
+  {
+    id: 'json-validation',
+    title: 'Automated Cross-Environment JSON Validation Tool',
+    metric: 'Auto',
+    metricLabel: 'Env Reconciliation',
+    description:
+      'Developed an automated JSON comparison tool for Finance and Supply Chain teams, identifying missing fields, mismatched values, and discrepancies across application environments to streamline release verification.',
+    tech: ['JSON', 'Data Validation', 'Process Automation', 'Environment Reconciliation'],
+    category: 'Data Engineering',
+    type: 'professional',
   },
   {
     id: 'ai-agent',
-    title: 'End-to-End AI Conversational Agent',
+    title: 'End-to-End AI Conversational Agent – Copilot Studio',
+    metric: '6+',
+    metricLabel: 'Business Workflows',
     description:
-      'Architected and deployed a production-grade AI agent using Microsoft Copilot Studio covering appointment creation, order booking, invoice search/download, task creation, and case management — integrated into Canvas App and Model-Driven App.',
+      'Designed and deployed a Microsoft Copilot Studio agent supporting 6+ workflows including appointments, orders, invoice retrieval, tasks, and case management — integrated into Canvas and Model-Driven Power Apps via Power Automate and Prompt Actions.',
     tech: ['Copilot Studio', 'Power Automate', 'Canvas App', 'Model-Driven App', 'Prompt Actions'],
     category: 'AI & ML',
     type: 'professional',
-    icon: '🤖',
-    color: 'from-violet-500 to-purple-500',
   },
   {
     id: 'wall-detection',
-    title: 'Wall Detection & Dimensional Measurement',
+    title: 'Intelligent Computer Vision – Wall Detection & Measurement',
+    metric: 'YOLO',
+    metricLabel: 'Spatial Inference',
     description:
-      'Developed an object detection solution using YOLO and Python to classify company-owned walls from images. Implemented spatial measurement logic to compute height and width of detected walls, exposed via FastAPI endpoint.',
-    tech: ['YOLO', 'Python', 'FastAPI', 'OpenCV', 'Computer Vision'],
+      'Engineered a YOLO-based object detection solution to classify company-owned walls from images with spatial measurement logic for height and width estimation, exposed via FastAPI REST endpoints.',
+    tech: ['Python', 'YOLO', 'OpenCV', 'FastAPI', 'Computer Vision'],
     category: 'Computer Vision',
     type: 'professional',
-    icon: '👁️',
-    color: 'from-green-500 to-teal-500',
   },
   {
-    id: 'data-agent',
-    title: 'Conversational Data Agent — MS Fabric',
+    id: 'fraud-detection',
+    title: 'Financial Fraud Detection & Transaction Anomaly Analytics',
+    metric: 'ML',
+    metricLabel: 'Anomaly Detection',
     description:
-      'Built an intelligent Data Agent in Microsoft Fabric enabling natural language querying of Lakehouse tables. Trained the agent using curated SQL query sets to generate reliable business insights for non-technical stakeholders.',
-    tech: ['Microsoft Fabric', 'SQL', 'NLP', 'Data Agent', 'Python'],
+      'Developed a financial transaction analytics solution using EDA, feature engineering, statistical techniques, and ML anomaly detection to identify suspicious transaction patterns for business investigation.',
+    tech: ['Python', 'SQL', 'Pandas', 'NumPy', 'Scikit-learn'],
     category: 'AI & ML',
     type: 'professional',
-    icon: '💬',
-    color: 'from-primary-500 to-cyan-400',
   },
 ];
 
@@ -68,8 +112,6 @@ export const personalProjects = [
     category: 'Computer Vision',
     type: 'personal',
     github: 'https://github.com/GeekyVishwas/Face-Matching-Web-App',
-    icon: '😊',
-    color: 'from-pink-500 to-rose-500',
   },
   {
     id: 'smart-attendance',
@@ -80,8 +122,6 @@ export const personalProjects = [
     category: 'Computer Vision',
     type: 'personal',
     github: 'https://github.com/GeekyVishwas/Smart-Attendance-Management-System',
-    icon: '📋',
-    color: 'from-blue-500 to-indigo-500',
   },
   {
     id: 'hand-gesture',
@@ -92,8 +132,6 @@ export const personalProjects = [
     category: 'Computer Vision',
     type: 'personal',
     github: 'https://github.com/GeekyVishwas/Hand-Gesture-Based-Presentation-Control',
-    icon: '✋',
-    color: 'from-orange-500 to-amber-500',
   },
   {
     id: 'diabetes-prediction',
@@ -104,8 +142,6 @@ export const personalProjects = [
     category: 'AI & ML',
     type: 'personal',
     github: 'https://github.com/GeekyVishwas/diabetes_prediction',
-    icon: '🩺',
-    color: 'from-red-500 to-pink-500',
   },
   {
     id: 'rock-paper-scissors',
@@ -116,8 +152,6 @@ export const personalProjects = [
     category: 'Computer Vision',
     type: 'personal',
     github: 'https://github.com/GeekyVishwas/Rock-Paper-Scissors-Game',
-    icon: '✊',
-    color: 'from-purple-500 to-violet-500',
   },
   {
     id: 'mini-alexa',
@@ -128,8 +162,6 @@ export const personalProjects = [
     category: 'AI & ML',
     type: 'personal',
     github: 'https://github.com/GeekyVishwas/Mini-Alexa',
-    icon: '🎙️',
-    color: 'from-cyan-500 to-sky-500',
   },
   {
     id: 'ball-tracking',
@@ -140,11 +172,53 @@ export const personalProjects = [
     category: 'Computer Vision',
     type: 'personal',
     github: 'https://github.com/GeekyVishwas/Ball-tracking',
-    icon: '⚽',
-    color: 'from-green-500 to-emerald-500',
   },
 ];
 
 export const allProjects = [...professionalProjects, ...personalProjects];
 
-export const categories = ['All', 'Professional', 'Personal', 'AI & ML', 'Computer Vision', 'Data Engineering'];
+export const categories = ['All', 'Professional', 'Personal', 'Data Engineering', 'AI & ML', 'Computer Vision'];
+
+// Data cards powering the 3D Hero fan (strictly real work, zero stock images)
+export const heroCards = [
+  {
+    id: 'fabric-finops',
+    eyebrow: 'Microsoft Fabric',
+    metric: '58 TB',
+    title: 'OneLake FinOps',
+    sub: '96–97% storage reclaimed · 75% lower compute across 150+ firms',
+    tag: '01 / 05',
+  },
+  {
+    id: 'crm-archival',
+    eyebrow: 'Azure Databricks',
+    metric: '320M+',
+    title: 'CRM Archival',
+    sub: 'Dataverse to OneLake & Unity Catalog Delta Lake',
+    tag: '02 / 05',
+  },
+  {
+    id: 'rag-mcp',
+    eyebrow: 'Applied AI',
+    metric: 'RAG + MCP',
+    title: 'Private AI Agent',
+    sub: 'Local PDFs with Python Watchdog & Azure vector index',
+    tag: '03 / 05',
+  },
+  {
+    id: 'medallion-pipeline',
+    eyebrow: 'Platform Eng.',
+    metric: '5 Envs',
+    title: 'Medallion ETL',
+    sub: 'Metadata-driven Bronze / Silver / Gold · Terraform CI/CD',
+    tag: '04 / 05',
+  },
+  {
+    id: 'migration-validator',
+    eyebrow: 'Automation',
+    metric: '4,342',
+    title: 'URL Validator',
+    sub: 'Content-first migration audits & interactive reports',
+    tag: '05 / 05',
+  },
+];
